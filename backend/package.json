@@ -15,7 +15,9 @@
   
     
   "dev": "nodemon index.js",
-    "start": "node index.js"
+  
+    
+  "start": "node index.js"
   
   },
   
@@ -31,6 +33,9 @@
   
     
   "bcrypt": "^6.0.0",
+  
+    
+  "cloudinary": "^2.11.0",
   
     
   "cookie-parser": "^1.4.7",
@@ -54,13 +59,19 @@
   "mongoose": "^9.9.1",
   
     
-  "nodemailer": "^9.0.5",
+  "multer": "^2.5.0",
   
     
-  "nodemon": "^3.1.14",
+  "nodemailer": "^10.6.4",
+  
+    
+  "nodemon": "^3.1.11",
   
     
   "socket.io": "^4.8.3",
+  
+    
+  "streamifier": "^0.1.1",
   
     
   "ws": "^8.21.3"

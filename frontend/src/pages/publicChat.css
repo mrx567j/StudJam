@@ -240,6 +240,15 @@ button {
 
   font-size: 16px;
   font-weight: 800;
+  display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.channel-lock {
+    margin-left: auto;
+    opacity: 0.8;
+    flex-shrink: 0;
 }
 
 .room-name span {
@@ -471,6 +480,7 @@ button {
 
   max-width: 900px;
 }
+
 
 .message-avatar {
   width: 40px;
@@ -878,4 +888,232 @@ button {
 .profile-icon:hover {
   background: #e2e8f0;
   transform: scale(1.05);
+}
+
+.add-file-button {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: #5865F2;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.add-file-button:hover {
+    background: #47c481;
+}
+
+
+.message-attachment {
+    margin-top: 8px;
+}
+
+.chat-image {
+    max-width: 250px;
+    max-height: 250px;
+    object-fit: contain;
+    border-radius: 10px;
+    display: block;
+}
+
+.message-attachment a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+.message-attachment a:hover {
+    text-decoration: underline;
+}
+
+.message-input-container {
+    position: relative;
+}
+
+/* Selected file card */
+.selected-file {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    margin-bottom: 10px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: #263445;
+    color: white;
+
+    padding: 12px;
+    border-radius: 12px;
+
+    width: 280px;
+    max-width: 90%;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+}
+
+.selected-file-icon {
+    font-size: 30px;
+}
+
+.selected-file-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.selected-file-info strong {
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.selected-file-info span {
+    font-size: 11px;
+    color: #b8c4d1;
+    margin-top: 4px;
+}
+
+.remove-file {
+    background: #455468;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+}
+
+.shared-file-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: #263445;
+    color: white;
+
+    padding: 12px;
+    border-radius: 10px;
+
+    width: 300px;
+    max-width: 100%;
+    margin-top: 8px;
+}
+
+.shared-file-icon {
+    font-size: 32px;
+}
+
+.shared-file-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.shared-file-info strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.shared-file-info span {
+    font-size: 11px;
+    color: #b8c4d1;
+    margin-top: 5px;
+}
+
+.file-download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    border-radius: 50%;
+    background: #40546b;
+    color: white;
+
+    text-decoration: none;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.file-download:hover {
+    background: #526b85;
+}
+
+.own-message .message-bubble {
+    background-color: white;
+    color: #222;
+    border: 1px solid #e5e5e5;
+}
+
+.channel-dropdown {
+    background-color: #1e293b;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 10px 14px;
+    outline: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.channel-dropdown option {
+    background-color: #1e293b;
+    color: white;
+}
+
+.auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.inbox-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    padding: 9px;
+    border-radius: 8px;
+    transition: 0.2s ease;
+}
+
+.inbox-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #a5b4fc;
+}
+
+.access-popup {
+    width: 350px;
+    text-align: center;
+    padding: 30px;
+}
+
+.access-popup p {
+    color: #aaa;
+    margin: 15px 0 25px;
+}
+
+.popup-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.popup-buttons button {
+    width: 100px;
 }

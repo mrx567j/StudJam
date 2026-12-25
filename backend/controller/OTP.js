@@ -21,7 +21,7 @@ exports.sendEmail = async(receiver,subject,text)=>{
   }
 
 
-  await transporter.sendMail(mailOptions);
+  await transporter.sendMail(mailOptions);ww
 }catch(error){
     console.log(error);
 }

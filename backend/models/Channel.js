@@ -18,11 +18,19 @@ const channelSchema = new  mongoose.Schema({
         ref:'Student',
         required:true
      },
-    
+     channelAccess:{
+        type:String,
+        enum:["public" ,"private"],
+        default:"public"
+     },
      createdAt:{
         type:Date,
         default:Date.now()
-     }
+     },
+     authorizedMembers: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Student"
+    }]
 })
 
 

@@ -26,6 +26,20 @@ const messageSchema = new mongoose.Schema({
       message:{
         type:String,
       },
+      link: {
+       url: {
+        type: String
+      },
+      name: {
+        type: String
+    },
+      size: {
+        type: Number
+      },
+      type: {
+        type: String
+    }
+}
   
 })
 

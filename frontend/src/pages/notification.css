@@ -1,0 +1,108 @@
+
+.inbox-page {
+    min-height: 100vh;
+    background: #08070c;
+    color: #eeeaf4;
+}
+
+/* CONTAINER */
+
+.notifications-container {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 45px 35px;
+}
+
+/* HEADING */
+
+.notifications-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.heading-left {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.heading-bell {
+    color: #ec1680;
+    flex-shrink: 0;
+}
+
+.notifications-heading h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.notifications-heading p {
+    color: #9993a3;
+    font-size: 15px;
+}
+
+/* MARK ALL BUTTON */
+
+.mark-all-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 25px;
+    border-radius: 30px;
+    background: #17131d;
+    border: 1px solid #302633;
+    color: #eeeaf4;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mark-all-btn:hover {
+    border-color: #e91e83;
+    background: #251321;
+}
+
+/* NOTIFICATIONS */
+
+.notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.no-notifications {
+    text-align: center;
+    padding: 60px;
+    color: #88818f;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .notifications-container {
+        padding: 30px 15px;
+    }
+
+    .notifications-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .heading-left {
+        gap: 15px;
+    }
+
+    .notifications-heading h1 {
+        font-size: 23px;
+    }
+
+    .notifications-heading p {
+        font-size: 12px;
+    }
+
+}

@@ -15,6 +15,7 @@ const {channel} = require('./models/Channel.js')
 
 const app = express();
 const router = require('./routes/routes.js');
+const { Channel } = require('diagnostics_channel');
 
 const Server2 = http.createServer(app); //This makes my normal server wrapped up in http to use websocket
 
@@ -23,6 +24,34 @@ const io = new Server(Server2 ,{cors: { //This is the socket.io server class ins
         credentials: true
     }});
 const PORT = process.env.PORT;
+
+const checkChannelAccess = async( userId ,channelId )=>{
+           const findChannel = await channel.findById(channelId);
+
+    if (!findChannel) {
+        return false;
+    }
+
+    if (findChannel.channelAccess === "public") {
+        return true;
+    }
+
+    // Allow creator
+    if (findChannel.createdBy.toString() === userId.toString()) {
+        return true;
+    }
+
+    const findServer = await server.findById(findChannel.server);
+
+    if (!findServer) {
+        return false;
+    }
+
+    // Check whether user belongs to server
+    return findServer.members.some(
+        id => id.toString() === userId.toString()
+    );
+}
 
 async function sendOnlineUsers(roomName){
 const room = io.sockets.adapter.rooms.get(roomName); //It give info of all socket (unique client connections) to that room 
@@ -86,9 +115,58 @@ io.use((socket, next) => {  //Iused this middleware to get the real id of the pe
 
 io.on('connection' ,  (socket)=>{ //Here socket is the client that has connected with your socket.io
      console.log(`User Connected ${socket.userId}` ); //it gives the socket id of that client
+
+     socket.join(`user_${socket.userId}`);  
+
+     socket.on('join_request' , async(data)=>{   
+                 
+         try{ 
+            const chanId = data.channelId;
+            const serverName = data.serverName;
+            const requesterId = socket.userId;
+            const notiType = data.type;
+           
+            const requesterProfile = await Use.findOne({email:requesterId});
+          
+            const c = await channel.findById(chanId).populate('createdBy');
+            if(!c){
+                return;
+            }
+
+            const creatorId = c.createdBy.email;
+            
+               
+            io.to(`user_${creatorId}`).emit("new_notification", {
+                type:"join_request",
+                chanId,
+                serverName,
+                requesterId,
+                creatorId,
+                notiType,
+                message:`${requesterProfile.User_name} wants to join your channel ${c.name}` 
+            });
+
+             console.log('NOTIFICATION SENT')
+
+ 
+         }catch(error){
+            console.log(error);
+         }
+     })
      
       
-     socket.on('join_room'  , async (roomName)=>{ //when the join room event  emits from frontend this callback runs 
+     socket.on('join_room'  , async (channelId)=>{ //when the join room event  emits from frontend this callback runs 
+
+        const allowed = await checkChannelAccess(socket.userId , channelId);
+          if(!allowed){
+            return  socket.emit("access_denied", {
+            message: "You cannot access this channel"
+        });
+        
+          }
+
+          const roomName = channelId.toString();
+
               socket.join(roomName); //socket joins that client to that room 
               console.log(`user joined room ${roomName}`);
               socket.roomName = roomName;
@@ -105,6 +183,7 @@ io.on('connection' ,  (socket)=>{ //Here socket is the client that has connected
         console.log(data.msg);
       console.log("ROOM FROM CLIENT:", data.roomName);
         console.log(data.server_name);
+        console.log('link',data.link)
           const us = await Use.findOne({email:socket.userId});
           const findi = await server.findOne({name:data.server_name});
           const findi2 = await channel.findOne({name:data.roomName});
@@ -116,8 +195,13 @@ io.on('connection' ,  (socket)=>{ //Here socket is the client that has connected
               avatar:us.Avatar,
               server_name:findi._id,
               room_name:findi2._id,
-              message:data.msg
+              message:data.msg,
+              link:data.link || null
          })
+
+         const check = await mesg.findById(t._id);
+
+console.log("DATABASE VERIFICATION:", check);
          io.to(data.roomName).emit('receive_message' ,t);
          console.log("Message sent");
 

@@ -47,7 +47,8 @@ exports.getMe = async(req,res)=>{
              id:me.email,
              branch:me.branch,
              section:me.section,
-             username:me.User_name
+             username:me.User_name,
+             objId:me._id
 
         })
 

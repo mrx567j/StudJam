@@ -13,6 +13,12 @@ const {createServer ,sendServerList ,getServerMembers,searchServ ,addMembers} = 
 
 const{createChannel,getChannel}=require('../controller/createChannel.js');
 
+//file Upload
+const{multi,cloudiMid} = require('../middleware/cloudi.js');
+const{ fileUp } = require('../controller/fileUpload.js');
+
+const {notification,getNotification ,addUser ,deleteNotification} = require('../controller/notification.js');
+
 
 
 
@@ -54,7 +60,7 @@ router.get('/serverList' , sendServerList);
 
 
 //for channels
-router.post('/crtChan' ,createChannel);
+router.post('/createChannel' ,createChannel);
 router.post('/getChannel',getChannel);
 
 //getServerMembers
@@ -64,8 +70,20 @@ router.post('/serverMembers' , getServerMembers);
 router.post('/searchServer' , searchServ);
 
 //to make people able to join
-router.post('/addMember',addMembers)
+router.post('/addMember',addMembers);
+
+//fileupload
+router.post('/upFile',multi,cloudiMid ,fileUp);
+
+
+//saving notifications\
+router.post('/notifications' , notification);
+router.get('/getNotification' , getNotification);
+
+router.put('/addUser' , addUser);
+router.delete('/deleteNotification/:id' , deleteNotification);
 
 module.exports = router;
+
 
 
